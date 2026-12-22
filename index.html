@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pandas Code Notes (3 Slides)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #1e1e2e;
+      color: #cdd6f4;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background-color: #313244;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      align-self: flex-start;
+    }
+
+    /* Hide radio buttons */
+    input[type="radio"] {
+      display: none;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      background-color: #181825;
+      border-bottom: 2px solid #45475a;
+    }
+
+    .tab-label {
+      flex: 1;
+      text-align: center;
+      padding: 16px 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #a6adc8;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .tab-label:hover {
+      background-color: #252536;
+      color: #ffffff;
+    }
+
+    /* Active Tab Styling */
+    #slide1:checked ~ .tabs label[for="slide1"],
+    #slide2:checked ~ .tabs label[for="slide2"],
+    #slide3:checked ~ .tabs label[for="slide3"] {
+      background-color: #313244;
+      color: #89b4fa;
+      border-bottom: 3px solid #89b4fa;
+    }
+
+    /* Slides Area */
+    .slides {
+      padding: 25px;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    /* Display selected slide */
+    #slide1:checked ~ .slides .s1,
+    #slide2:checked ~ .slides .s2,
+    #slide3:checked ~ .slides .s3 {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: #89b4fa;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #45475a;
+      padding-bottom: 8px;
+    }
+
+    /* Structured Code Containers */
+    .code-box {
+      background-color: #181825;
+      border: 1px solid #45475a;
+      border-left: 4px solid #89b4fa;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .code-box h3 {
+      font-size: 1rem;
+      color: #f9e2af;
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background-color: #11111b;
+      color: #a6e3a1;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- CSS-only slide controls -->
+    <input type="radio" name="slider" id="slide1" checked>
+    <input type="radio" name="slider" id="slide2">
+    <input type="radio" name="slider" id="slide3">
+
+    <!-- Slide Navigation -->
+    <div class="tabs">
+      <label for="slide1" class="tab-label">Slide 1: Pandas1</label>
+      <label for="slide2" class="tab-label">Slide 2: Pandas2</label>
+      <label for="slide3" class="tab-label">Slide 3: Pandas-importing</label>
+    </div>
+
+    <!-- Slides Content -->
+    <div class="slides">
+
+      <!-- SLIDE 1 -->
+      <div class="slide s1">
+        <h2> 1 Series</h2>
+
+        <div class="code-box">
+          <h3>1. Take a specific value from Series using condition</h3>
+          <pre># This is to take a specific value from the series through condition
+import pandas as pd
+data = [50,70,58,66,60,50]
+v = pd.Series(data,index=["A","B","C","D","E","F"])
+print(v[v>=65])</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>2. Using loc & iloc in Series</h3>
+          <pre># loc = To take a particular part from the series
+import pandas as pd
+data = {
+    "Name":"Bijay",
+    "Class":10,
+    "Roll":"7",
+    "Subject": "Py"
+}
+v = pd.Series(data)
+print(v.loc["Name"])
+
+==> print(v.loc["Name"]) means print(v.iloc[0]) Because Both returns the same value only in Series (Not in DataFrame)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>3. User Input DataFrame & Saving to CSV</h3>
+          <pre>import pandas as pd
+
+record = {
+    "Name": [],
+    "Age": [],
+    "Roll": [],
+    "Mark": []
+}
+
+for i in range(1, 3):
+    name = input("Enter Name: ")
+    age = int(input("Enter Age: "))
+    roll = int(input("Enter Roll: "))
+    mark = int(input("Marks in Computer: "))
+
+    record["Name"].append(name)
+    record["Age"].append(age)
+    record["Roll"].append(roll)
+    record["Mark"].append(mark)
+
+df = pd.DataFrame(record)
+
+print("\nComplete DataFrame:")
+print(df)
+
+more = df[df["Mark"] > 75]
+print("\nStudents scoring more than 75:")
+print(more)
+
+highest = df[df["Mark"] == df["Mark"].max()]
+print("\nStudent with highest marks:")
+print(highest)
+
+df.to_csv("students.csv", index=False)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>4. Edit dictionary/Series values using loc</h3>
+          <pre># To edit the dictionary using loc
+import pandas as pd
+record = {
+    "Name":"Bijaya",
+    "Class":7,
+    "Roll": 8
+}
+store = pd.Series(record)
+store.loc["Class"] += 3; store.loc["Roll"] -= 1
+print(store)
+
+==> You can update by loc but without using variable, if you want only the values not the whole series, then u can do::
+
+import pandas as pd
+record = {
+    "Name":"Bijaya",
+    "Class":7,
+    "Roll": 8
+}
+
+store = pd.Series(record)
+store.loc["Class"]+=3
+c = store.loc["Class"]
+store.loc["Roll"]-=1
+r = store.loc["Roll"]
+
+print(f"Class: {c}")
+print(f"ROll: {r}")</pre>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide s2">
+        <h2> 2 Framing</h2>
+
+        <div class="code-box">
+          <h3>1# Diff between to_string(), index=False, ignore_index=True</h3>
+          <pre>A.
+==>Printing: print(v.to_string(index=False)) where it removes index
+==>Saving to CSV: v.to_csv("data.csv", index=False)
+
+B.
+==>Combining two DataFrames: pd.concat([df1, df2], ignore_index=True) where, it adds index freshly from 0
+==>Dropping duplicates: v.drop_duplicates(ignore_index=True)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>2# Reduce time and effort while adding index</h3>
+          <pre>import pandas as pd
+data = {
+    "Name":["Ram","Sita","Bishal","Bijay","Sushila"],
+    "Age": [43,41,24,16,"N/A"]
+}
+df = pd.DataFrame(data,index=range(1,len(data["Name"])+1))
+print(df)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>3# Printing specific columns or rows</h3>
+          <pre>A. For Columns
+-->
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.loc[:,"Name"])  or even print(df["Name"])
+
+B. For Rows
+-->
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.iloc[1])
+
+===>  loc[] searches for a row not column.
+      So, if you want to print column using loc[] u can do:
+
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.loc[:,"Age"])</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>4# Edit the value of only a specific cell (row)</h3>
+          <pre>import pandas as pd
+my_cars = {
+    "Name":["Bijay","Ram", "Sita", "Hari"],
+    "Age":[23, 25, 22, 24]
+}
+df = pd.DataFrame(my_cars)
+df.loc[0,"Age"]+=1  -> this increase value of Bijay only
+print(df)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>5# Get whole information of one person</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+list = df.loc[df["Name"]=="Ram"]
+print(list)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>6# Filter rows with a specific condition</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+list = df[df["Salary"]>=45000]
+print(list)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>7# Add a new row</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+new_person = pd.DataFrame({
+    "Name":["Naren","Anish"],
+    "Age":[55,37],
+    "Salary":[23000,340000]
+})
+df = pd.concat([df,new_person],ignore_index=True)
+print(df)</pre>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide s3">
+        <h2>3 Importing</h2>
+
+        <div class="code-box">
+          <h3>1# Diff between to_string(), index=False, ignore_index=True</h3>
+          <pre>A.
+==>Printing: print(v.to_string(index=False)) where it removes index
+==>Saving to CSV: v.to_csv("data.csv", index=False)
+
+B.
+==>Combining two DataFrames: pd.concat([df1, df2], ignore_index=True) where, it adds index freshly from 0
+==>Dropping duplicates: v.drop_duplicates(ignore_index=True)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>2# Reduce time and effort while adding index</h3>
+          <pre>import pandas as pd
+data = {
+    "Name":["Ram","Sita","Bishal","Bijay","Sushila"],
+    "Age": [43,41,24,16,"N/A"]
+}
+df = pd.DataFrame(data,index=range(1,len(data["Name"])+1))
+print(df)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>3# Printing specific columns or rows</h3>
+          <pre>A. For Columns
+-->
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.loc[:,"Name"])  or even print(df["Name"])
+
+B. For Rows
+-->
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.iloc[1])
+
+===>  loc[] searches for a row not column.
+      So, if you want to print column using loc[] u can do:
+
+import pandas as pd
+record = {
+    "Name":["Bijay","Victory","Conqueror"],
+    "Age":[16,19,25]
+}
+df = pd.DataFrame(record)
+print(df.loc[:,"Age"])</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>4# Edit the value of only a specific cell (row)</h3>
+          <pre>import pandas as pd
+my_cars = {
+    "Name":["Bijay","Ram", "Sita", "Hari"],
+    "Age":[23, 25, 22, 24]
+}
+df = pd.DataFrame(my_cars)
+df.loc[0,"Age"]+=1  -> this increase value of Bijay only
+print(df)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>5# Get whole information of one person</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+list = df.loc[df["Name"]=="Ram"]
+print(list)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>6# Filter rows with a specific condition</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+list = df[df["Salary"]>=45000]
+print(list)</pre>
+        </div>
+
+        <div class="code-box">
+          <h3>7# Add a new row</h3>
+          <pre>import pandas as pd
+salary = {
+    "Name":["Ram","Shyam","Hari","Geeta","Sita","Mohan"],
+    "Age":[43,56,34,34,41,45],
+    "Salary":[120000,34000,45000,23000,200000,89000]
+}
+df = pd.DataFrame(salary)
+new_person = pd.DataFrame({
+    "Name":["Naren","Anish"],
+    "Age":[55,37],
+    "Salary":[23000,340000]
+})
+df = pd.concat([df,new_person],ignore_index=True)
+print(df)</pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
